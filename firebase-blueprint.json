@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "joinedDate": { "type": "string" },
+        "role": { "type": "string", "enum": ["employee", "manager"] }
+      },
+      "required": ["uid", "email", "displayName", "role"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Daily task record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "taskName": { "type": "string" },
+        "hoursSpent": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed", "in-progress", "pending"] },
+        "date": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "taskName", "hoursSpent", "status", "date", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Task records"
+    }
+  }
+}
